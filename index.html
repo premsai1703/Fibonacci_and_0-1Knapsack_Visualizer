@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Programming Visualizer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="bg-orb orb-a" aria-hidden="true"></div>
+    <div class="bg-orb orb-b" aria-hidden="true"></div>
+
+    <div class="app-shell">
+        <header class="app-header card">
+            <div>
+                <p class="eyebrow">Interactive Learning Lab</p>
+                <h1>Dynamic Programming Visualizer</h1>
+                <p class="subtitle">Watch every decision, not just the final answer.</p>
+            </div>
+            <button id="theme-toggle" class="ghost-btn" type="button" aria-label="Toggle light and dark mode">
+                Switch to Dark Mode
+            </button>
+        </header>
+
+        <main class="layout-grid">
+            <section class="visual-stack">
+                <article class="card" id="fib-section">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Fibonacci Visualization</h2>
+                            <p>Compare recursion, memoization, and tabulation with animated steps.</p>
+                        </div>
+                        <span class="badge" id="fib-complexity">Time: O(2^n)</span>
+                    </div>
+
+                    <div class="control-grid">
+                        <label class="field">
+                            <span>n (0 to 15, recursion up to 10)</span>
+                            <input type="number" id="fib-n-input" min="0" max="15" value="8">
+                        </label>
+
+                        <div class="mode-group" role="group" aria-label="Choose Fibonacci method">
+                            <button type="button" class="mode-btn is-active" data-mode="recursion">Recursion</button>
+                            <button type="button" class="mode-btn" data-mode="memoization">Memoization</button>
+                            <button type="button" class="mode-btn" data-mode="tabulation">Tabulation</button>
+                        </div>
+
+                        <div class="run-controls">
+                            <label class="field speed-field">
+                                <span>Speed</span>
+                                <select id="fib-speed">
+                                    <option value="slow">Slow</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="fast">Fast</option>
+                                </select>
+                            </label>
+                            <button type="button" id="fib-start" class="primary-btn">Start</button>
+                            <button type="button" id="fib-reset" class="secondary-btn">Reset</button>
+                        </div>
+                    </div>
+
+                    <p class="error-text" id="fib-error" aria-live="polite"></p>
+
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <span>Total Operations</span>
+                            <strong id="fib-ops">0</strong>
+                        </div>
+                        <div class="metric-card">
+                            <span>Calls / Steps</span>
+                            <strong id="fib-calls">0</strong>
+                        </div>
+                        <div class="metric-card">
+                            <span>Repeated Subproblems</span>
+                            <strong id="fib-repeated">0</strong>
+                        </div>
+                        <div class="metric-card">
+                            <span>Result</span>
+                            <strong id="fib-result">-</strong>
+                        </div>
+                    </div>
+
+                    <section class="comparison-panel">
+                        <h3>Complexity Snapshot (for current n)</h3>
+                        <div id="fib-comparison-bars" class="bar-list"></div>
+                    </section>
+
+                    <div class="split-view">
+                        <section class="pane">
+                            <h3>Step Timeline / Call Tree</h3>
+                            <div id="fib-tree" class="tree-view" aria-live="polite"></div>
+                        </section>
+                        <section class="pane">
+                            <h3>State View</h3>
+                            <div id="fib-state-area" class="state-view"></div>
+                            <p id="fib-step-detail" class="detail-box">Choose a method and press Start.</p>
+                        </section>
+                    </div>
+                </article>
+
+                <article class="card" id="knapsack-section">
+                    <div class="section-heading">
+                        <div>
+                            <h2>0/1 Knapsack Visualization</h2>
+                            <p>Animate the DP table and trace the selected items for the optimal value.</p>
+                        </div>
+                        <span class="badge">Time: O(n x W)</span>
+                    </div>
+
+                    <div class="input-grid">
+                        <label class="field">
+                            <span>Number of Items (1 to 8)</span>
+                            <input type="number" id="knapsack-item-count" min="1" max="8" value="4">
+                        </label>
+                        <label class="field wide-field">
+                            <span>Weights (comma-separated)</span>
+                            <input type="text" id="knapsack-weights" value="1,3,4,5">
+                        </label>
+                        <label class="field wide-field">
+                            <span>Values (comma-separated)</span>
+                            <input type="text" id="knapsack-values" value="1,4,5,7">
+                        </label>
+                        <label class="field">
+                            <span>Capacity (1 to 20)</span>
+                            <input type="number" id="knapsack-capacity" min="1" max="20" value="7">
+                        </label>
+                        <div class="run-controls">
+                            <label class="field speed-field">
+                                <span>Speed</span>
+                                <select id="knapsack-speed">
+                                    <option value="slow">Slow</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="fast">Fast</option>
+                                </select>
+                            </label>
+                            <button type="button" id="knapsack-start" class="primary-btn">Start</button>
+                            <button type="button" id="knapsack-reset" class="secondary-btn">Reset</button>
+                        </div>
+                    </div>
+
+                    <p class="error-text" id="knapsack-error" aria-live="polite"></p>
+
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <span>Total Operations</span>
+                            <strong id="knapsack-ops">0</strong>
+                        </div>
+                        <div class="metric-card">
+                            <span>Cells Computed</span>
+                            <strong id="knapsack-cells">0</strong>
+                        </div>
+                        <div class="metric-card">
+                            <span>Optimal Value</span>
+                            <strong id="knapsack-result">-</strong>
+                        </div>
+                    </div>
+
+                    <div class="split-view">
+                        <section class="pane table-pane">
+                            <h3>DP Table</h3>
+                            <div id="knapsack-table-wrap" class="table-wrap"></div>
+                        </section>
+                        <section class="pane">
+                            <h3>Decision Log</h3>
+                            <p id="knapsack-detail" class="detail-box">Press Start to begin table filling.</p>
+                            <h3>Final Selected Items</h3>
+                            <ul id="knapsack-selected" class="selected-list"></ul>
+                        </section>
+                    </div>
+                </article>
+            </section>
+
+            <aside class="card explanation-panel">
+                <h2>Explanation Panel</h2>
+
+                <section class="explain-block">
+                    <h3>What is Dynamic Programming?</h3>
+                    <p>
+                        Dynamic Programming (DP) solves problems by breaking them into overlapping subproblems,
+                        storing intermediate answers, and reusing those answers instead of recomputing them.
+                    </p>
+                </section>
+
+                <section class="explain-block">
+                    <h3>Memoization vs Tabulation</h3>
+                    <p><strong>Memoization</strong> is top-down: solve what you need and cache results during recursion.</p>
+                    <p><strong>Tabulation</strong> is bottom-up: iteratively build answers from base cases to the final target.</p>
+                </section>
+
+                <section class="explain-block">
+                    <h3>Time Complexity Comparison</h3>
+                    <ul class="complexity-list">
+                        <li>Fibonacci Recursion: O(2^n), exponential repeated calls</li>
+                        <li>Fibonacci Memoization: O(n), each state computed once</li>
+                        <li>Fibonacci Tabulation: O(n), iterative state transitions</li>
+                        <li>0/1 Knapsack DP: O(n x W), table of items by capacity</li>
+                    </ul>
+                </section>
+
+                <section class="explain-block">
+                    <h3>Color Legend</h3>
+                    <div class="legend-grid">
+                        <span><i class="chip chip-active"></i>Active Step</span>
+                        <span><i class="chip chip-computed"></i>Computed Cell</span>
+                        <span><i class="chip chip-solution"></i>Final Path / Selected</span>
+                        <span><i class="chip chip-repeat"></i>Repeated Subproblem</span>
+                        <span><i class="chip chip-cache"></i>Cache Hit</span>
+                    </div>
+                </section>
+
+                <section class="explain-block live-block">
+                    <h3>Live Focus</h3>
+                    <p id="live-focus-title" class="focus-title">Ready</p>
+                    <p id="live-focus-text">Pick a mode and start a visualization to see guided explanations.</p>
+                </section>
+            </aside>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
